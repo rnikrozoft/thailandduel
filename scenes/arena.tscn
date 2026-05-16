@@ -1,9 +1,9 @@
-[gd_scene load_steps=3 format=3 uid="uid://cv3hkdlhr8yyn"]
+[gd_scene format=3 uid="uid://cv3hkdlhr8yyn"]
 
 [ext_resource type="Script" uid="uid://blheuijq15qey" path="res://scripts/arena.gd" id="1"]
-[ext_resource type="Script" uid="uid://cflijjxedi73h" path="res://scripts/content_width_clamp.gd" id="2"]
+[ext_resource type="Script" uid="uid://bawek1qvpqdpt" path="res://scripts/card_detail_popup.gd" id="2"]
 
-[node name="Arena" type="Control"]
+[node name="Arena" type="Control" unique_id=2095212986]
 layout_mode = 3
 anchors_preset = 15
 anchor_right = 1.0
@@ -12,7 +12,7 @@ grow_horizontal = 2
 grow_vertical = 2
 script = ExtResource("1")
 
-[node name="Background" type="ColorRect" parent="."]
+[node name="Background" type="ColorRect" parent="." unique_id=1152074174]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
@@ -22,298 +22,543 @@ grow_vertical = 2
 mouse_filter = 2
 color = Color(0.06, 0.07, 0.09, 1)
 
-[node name="MainColumn" type="MarginContainer" parent="."]
+[node name="DragLayer" type="Control" parent="." unique_id=1034246855]
+z_index = 100
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 20
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 20
+mouse_filter = 2
 
-[node name="ScrollMain" type="MarginContainer" parent="MainColumn"]
+[node name="CardDetailPopup" type="PanelContainer" parent="." unique_id=1435431405]
 unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/margin_bottom = 0
-
-[node name="OuterMargin" type="MarginContainer" parent="MainColumn/ScrollMain"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/margin_bottom = 8
-
-[node name="HBoxOuter" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-theme_override_constants/separation = 0
-
-[node name="SpacerLeft" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="ContentWidthClamp" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 0
-size_flags_vertical = 3
+z_index = 200
+layout_mode = 1
+anchors_preset = 5
+anchor_left = 0.5
+anchor_right = 0.5
+offset_left = -420.0
+offset_top = 8.0
+offset_right = 420.0
+offset_bottom = 300.0
+grow_horizontal = 2
+grow_vertical = 0
 mouse_filter = 2
 script = ExtResource("2")
 
-[node name="ContentVBox" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp"]
+[node name="PopupInner" type="MarginContainer" parent="CardDetailPopup" unique_id=1412178879]
+layout_mode = 2
+theme_override_constants/margin_left = 14
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 14
+theme_override_constants/margin_bottom = 12
+
+[node name="PopupHBox" type="HBoxContainer" parent="CardDetailPopup/PopupInner" unique_id=660967737]
+layout_mode = 2
+theme_override_constants/separation = 16
+
+[node name="PreviewSlot" type="CenterContainer" parent="CardDetailPopup/PopupInner/PopupHBox" unique_id=379373354]
 unique_name_in_owner = true
+custom_minimum_size = Vector2(200, 280)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="DetailVBox" type="VBoxContainer" parent="CardDetailPopup/PopupInner/PopupHBox" unique_id=1578373454]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 8
+
+[node name="DetailName" type="Label" parent="CardDetailPopup/PopupInner/PopupHBox/DetailVBox" unique_id=1774766725]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 18
+autowrap_mode = 3
+
+[node name="DetailMeta" type="Label" parent="CardDetailPopup/PopupInner/PopupHBox/DetailVBox" unique_id=116220937]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.72, 0.78, 0.88, 1)
+theme_override_font_sizes/font_size = 13
+autowrap_mode = 3
+
+[node name="DetailAbility" type="Label" parent="CardDetailPopup/PopupInner/PopupHBox/DetailVBox" unique_id=181588486]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_colors/font_color = Color(0.88, 0.9, 0.94, 1)
+theme_override_font_sizes/font_size = 14
+autowrap_mode = 3
+
+[node name="MainMargins" type="MarginContainer" parent="." unique_id=759040455]
 layout_mode = 1
 anchors_preset = 15
 anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
-theme_override_constants/separation = 14
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
 
-[node name="TitleLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+[node name="RootHBox" type="HBoxContainer" parent="MainMargins" unique_id=183432527]
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
-theme_override_font_sizes/font_size = 20
-text = "Thailand Duel — Arena Prototype"
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+
+[node name="LeftSidebar" type="PanelContainer" parent="MainMargins/RootHBox" unique_id=1301711556]
+custom_minimum_size = Vector2(148, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="LeftInner" type="MarginContainer" parent="MainMargins/RootHBox/LeftSidebar" unique_id=1211535426]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="LeftVBox" type="VBoxContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner" unique_id=777461272]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="SidebarTitle" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox" unique_id=380599029]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.74, 0.82, 1)
+theme_override_font_sizes/font_size = 13
+text = "ผู้เล่น"
+
+[node name="MeSlot" type="PanelContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox" unique_id=1199117091]
+custom_minimum_size = Vector2(0, 52)
+layout_mode = 2
+
+[node name="MeLabel" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/MeSlot" unique_id=753825713]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "me"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="EnemySlot" type="PanelContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox" unique_id=1669826465]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+
+[node name="EnemyLabel" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/EnemySlot" unique_id=992288898]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.55, 0.5, 1)
+theme_override_font_sizes/font_size = 13
+text = "enemy in
+my turn"
 horizontal_alignment = 1
 vertical_alignment = 1
 autowrap_mode = 2
 
-[node name="HeaderFlow" type="FlowContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+[node name="PlayerList" type="VBoxContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox" unique_id=1605710517]
 layout_mode = 2
-theme_override_constants/h_separation = 10
-theme_override_constants/v_separation = 8
-alignment = 1
+size_flags_vertical = 3
+theme_override_constants/separation = 6
 
-[node name="PrepareCountdown" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+[node name="Player1" type="PanelContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList" unique_id=44482133]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList/Player1" unique_id=912151545]
+layout_mode = 2
+text = "player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player2" type="PanelContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList" unique_id=554260323]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList/Player2" unique_id=1915493396]
+layout_mode = 2
+text = "player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player3" type="PanelContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList" unique_id=1599247466]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList/Player3" unique_id=1976361324]
+layout_mode = 2
+text = "player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="Player4" type="PanelContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList" unique_id=2128309889]
+custom_minimum_size = Vector2(0, 40)
+layout_mode = 2
+
+[node name="Label" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/PlayerList/Player4" unique_id=33730532]
+layout_mode = 2
+text = "player"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="LeftFooter" type="VBoxContainer" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox" unique_id=1810238686]
+layout_mode = 2
+theme_override_constants/separation = 4
+
+[node name="PrepareCountdown" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=813391385]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.95, 0.82, 0.45, 1)
-theme_override_font_sizes/font_size = 16
-text = "เตรียมการ์ด: 1:00"
+theme_override_font_sizes/font_size = 14
+text = "เตรียม: 1:00"
 
-[node name="DeckCount" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
-theme_override_font_sizes/font_size = 15
-text = "สำรับ: 0 ใบ"
-
-[node name="HandCount" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+[node name="PlayerHpLabel" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=1199312570]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.65, 0.85, 0.75, 1)
-theme_override_font_sizes/font_size = 15
-text = "มือ: 0"
+theme_override_font_sizes/font_size = 14
+text = "เลือด: 25 / 25"
 
-[node name="GoldCount" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+[node name="DeckCount" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=1367386605]
 unique_name_in_owner = true
 layout_mode = 2
-theme_override_colors/font_color = Color(0.95, 0.82, 0.42, 1)
-theme_override_font_sizes/font_size = 15
-text = "เงิน: 0"
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 12
+text = "สำรับ: 0"
 
-[node name="EndTurnBtn" type="Button" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+[node name="HandCount" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=2107619421]
+unique_name_in_owner = true
 layout_mode = 2
-text = "จบเทิร์น"
+theme_override_colors/font_color = Color(0.65, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 12
+text = "มือ: 0"
 
-[node name="ResetBtn" type="Button" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+[node name="ResetBtn" type="Button" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=159323478]
 layout_mode = 2
 text = "รีเซ็ต"
 
-[node name="Hint" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+[node name="PvpJoinBtn" type="Button" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=1665797237]
+unique_name_in_owner = true
+layout_mode = 2
+text = "หาคู่ PvP"
+
+[node name="PvpLeaveBtn" type="Button" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=879882936]
+unique_name_in_owner = true
+layout_mode = 2
+text = "ออกจากคิว"
+
+[node name="PvpStatusLabel" type="Label" parent="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter" unique_id=1762425176]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.95, 1)
+theme_override_font_sizes/font_size = 11
+text = "PvP: ยังไม่จับคู่"
+horizontal_alignment = 1
+
+[node name="CenterColumn" type="VBoxContainer" parent="MainMargins/RootHBox" unique_id=1291784134]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 10
+
+[node name="ShopPanel" type="PanelContainer" parent="MainMargins/RootHBox/CenterColumn" unique_id=2084689694]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopInner" type="MarginContainer" parent="MainMargins/RootHBox/CenterColumn/ShopPanel" unique_id=85197259]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="ShopVBox" type="VBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ShopPanel/ShopInner" unique_id=1240824312]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="ShopTitle" type="Label" parent="MainMargins/RootHBox/CenterColumn/ShopPanel/ShopInner/ShopVBox" unique_id=1972797599]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.76, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+text = "Shop"
+horizontal_alignment = 1
+
+[node name="ShopScroll" type="ScrollContainer" parent="MainMargins/RootHBox/CenterColumn/ShopPanel/ShopInner/ShopVBox" unique_id=1114051415]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="ShopRowHost" type="CenterContainer" parent="MainMargins/RootHBox/CenterColumn/ShopPanel/ShopInner/ShopVBox/ShopScroll" unique_id=929588826]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ShopRow" type="HBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ShopPanel/ShopInner/ShopVBox/ShopScroll/ShopRowHost" unique_id=843963759]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 40
+
+[node name="ArenaPanel" type="PanelContainer" parent="MainMargins/RootHBox/CenterColumn" unique_id=1867023540]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ArenaInner" type="MarginContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel" unique_id=95745943]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="ArenaVBox" type="VBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner" unique_id=1264817864]
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BattleOverlay" type="VBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox" unique_id=1285873733]
+unique_name_in_owner = true
+visible = false
+layout_mode = 2
+theme_override_constants/separation = 6
+
+[node name="BattleHud" type="HBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay" unique_id=32413505]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="PlayerLeaderBattle" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay/BattleHud" unique_id=12372635]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "คุณ HP 25"
+
+[node name="BattleLogLabel" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay/BattleHud" unique_id=702619441]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_colors/font_color = Color(0.95, 0.9, 0.7, 1)
+theme_override_font_sizes/font_size = 13
+text = "รอผลการต่อสู้..."
+horizontal_alignment = 1
+autowrap_mode = 2
+
+[node name="BattleTimerLabel" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay/BattleHud" unique_id=491724332]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 14
+text = "0.0s"
+horizontal_alignment = 2
+
+[node name="EnemyLeaderBattle" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay/BattleHud" unique_id=479864017]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.6, 0.55, 1)
+theme_override_font_sizes/font_size = 14
+text = "คู่แข่ง HP 25"
+horizontal_alignment = 2
+
+[node name="EnemyTitle" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay" unique_id=2112373417]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.9, 0.55, 0.5, 1)
+theme_override_font_sizes/font_size = 14
+text = "ศัตรู (คู่แข่ง)"
+horizontal_alignment = 1
+
+[node name="EnemyScroll" type="ScrollContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay" unique_id=205008004]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="EnemyRowHost" type="CenterContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay/EnemyScroll" unique_id=1334700418]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="EnemyRow" type="HBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay/EnemyScroll/EnemyRowHost" unique_id=478417661]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 40
+
+[node name="VsLabel" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BattleOverlay" unique_id=1234317610]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.65, 1)
+theme_override_font_sizes/font_size = 12
+text = "▼ ชนกัน ▼"
+horizontal_alignment = 1
+
+[node name="ArenaTitle" type="Label" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox" unique_id=1471756968]
+layout_mode = 2
+theme_override_font_sizes/font_size = 16
+text = "สนามของคุณ"
+horizontal_alignment = 1
+
+[node name="BoardScroll" type="ScrollContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox" unique_id=1093098394]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="BoardRowHost" type="CenterContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BoardScroll" unique_id=751436664]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardRow" type="HBoxContainer" parent="MainMargins/RootHBox/CenterColumn/ArenaPanel/ArenaInner/ArenaVBox/BoardScroll/BoardRowHost" unique_id=1571278660]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 40
+
+[node name="HandPanel" type="PanelContainer" parent="MainMargins/RootHBox/CenterColumn" unique_id=1124180466]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HandInner" type="MarginContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel" unique_id=911470838]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 8
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 8
+
+[node name="HandHBox" type="HBoxContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner" unique_id=1859043942]
+layout_mode = 2
+theme_override_constants/separation = 12
+
+[node name="AvatarPanel" type="PanelContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox" unique_id=1221605571]
+custom_minimum_size = Vector2(88, 88)
+layout_mode = 2
+size_flags_vertical = 4
+
+[node name="AvatarLabel" type="Label" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox/AvatarPanel" unique_id=1721634692]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.68, 0.75, 1)
+theme_override_font_sizes/font_size = 11
+text = "avatar"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="HandZone" type="VBoxContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox" unique_id=1625660155]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 4
+
+[node name="HandTitle" type="Label" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox/HandZone" unique_id=1208984655]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "hand"
+horizontal_alignment = 1
+
+[node name="HandScroll" type="ScrollContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox/HandZone" unique_id=598104102]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+vertical_scroll_mode = 0
+
+[node name="HandRowHost" type="CenterContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox/HandZone/HandScroll" unique_id=72014703]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HandRow" type="HBoxContainer" parent="MainMargins/RootHBox/CenterColumn/HandPanel/HandInner/HandHBox/HandZone/HandScroll/HandRowHost" unique_id=1741193858]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 4
+theme_override_constants/separation = 32
+
+[node name="Hint" type="Label" parent="MainMargins/RootHBox/CenterColumn" unique_id=1889278925]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.55, 0.58, 0.65, 1)
+theme_override_font_sizes/font_size = 11
+text = "ลากวางโซนเป้าหมาย · กดค้างดูความสามารถ"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="RightSidebar" type="PanelContainer" parent="MainMargins/RootHBox" unique_id=1467535115]
+custom_minimum_size = Vector2(112, 0)
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="RightInner" type="MarginContainer" parent="MainMargins/RootHBox/RightSidebar" unique_id=1808409791]
+layout_mode = 2
+theme_override_constants/margin_left = 10
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 10
+theme_override_constants/margin_bottom = 10
+
+[node name="RightVBox" type="VBoxContainer" parent="MainMargins/RootHBox/RightSidebar/RightInner" unique_id=1284406362]
+layout_mode = 2
+theme_override_constants/separation = 10
+
+[node name="LockShopBtn" type="Button" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=1020860144]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "ล็อกร้าน — ห้ามซื้อ/สุ่ม/อัปเกรดจนกว่าจะปลดล็อก"
+toggle_mode = true
+text = "◆
+ล็อก"
+
+[node name="GoldDisplay" type="Label" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=1156260844]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.98, 0.88, 0.35, 1)
+theme_override_font_sizes/font_size = 36
+text = "0"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="RerollShopBtn" type="Button" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=1647169821]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 40)
+layout_mode = 2
+size_flags_horizontal = 4
+text = "สุ่มร้าน"
+
+[node name="UpgradeShopBtn" type="Button" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=168874523]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(72, 48)
+layout_mode = 2
+size_flags_horizontal = 4
+tooltip_text = "อัปเกรดร้านไปเลเวลถัดไป"
+text = "◎
+อัปเกรด"
+
+[node name="ShopLevelLabel" type="Label" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=1536890716]
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_colors/font_color = Color(0.7, 0.74, 0.82, 1)
 theme_override_font_sizes/font_size = 12
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="OpponentArea" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 64)
-layout_mode = 2
-size_flags_vertical = 0
-
-[node name="OInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/OpponentArea"]
-layout_mode = 2
-theme_override_constants/margin_left = 16
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 16
-theme_override_constants/margin_bottom = 12
-
-[node name="OLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/OpponentArea/OInner"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.65, 0.68, 0.75, 1)
-theme_override_font_sizes/font_size = 14
-text = "โซนคู่แข่ง (โปรโตไทป์ — ยังไม่เล่น AI)"
-horizontal_alignment = 1
-vertical_alignment = 1
-autowrap_mode = 3
-
-[node name="ShopPanel" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="ShopInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 10
-
-[node name="ShopColumn" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="ShopHeaderBlock" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="ShopTitle" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock"]
-layout_mode = 2
-theme_override_colors/font_color = Color(0.88, 0.76, 0.45, 1)
-theme_override_font_sizes/font_size = 14
-text = "ร้านค้า — สุ่มสูงสุด 6 ใบ · คลิกซื้อ · ลากการ์ดจากมือ/สนามมาวางที่นี่เพื่อขาย (+1 เงิน)"
-horizontal_alignment = 1
-autowrap_mode = 3
-
-[node name="ShopButtonRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock"]
-layout_mode = 2
-theme_override_constants/separation = 8
-alignment = 1
-
-[node name="ShopBtnSpacerL" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="RerollShopBtn" type="Button" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow"]
-unique_name_in_owner = true
-layout_mode = 2
-text = "สุ่มร้านใหม่"
-
-[node name="ShopBtnSpacerR" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow"]
-layout_mode = 2
-size_flags_horizontal = 3
-
-[node name="ShopScroll" type="ScrollContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 220)
-layout_mode = 2
-size_flags_vertical = 3
-follow_focus = true
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 2
-
-[node name="ShopRowCenter" type="CenterContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="ShopRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopScroll/ShopRowCenter"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="BoardPanel" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="BInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 12
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 12
-
-[node name="BoardColumn" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="BoardLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "สนามฝั่งเรา"
+text = "ร้าน Lv.1"
 horizontal_alignment = 1
 
-[node name="BoardScroll" type="ScrollContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn"]
+[node name="RightSpacer" type="Control" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=2017641791]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="EndTurnBtn" type="Button" parent="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox" unique_id=98907480]
 unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 100)
+custom_minimum_size = Vector2(88, 88)
 layout_mode = 2
-size_flags_vertical = 3
-follow_focus = true
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 0
+size_flags_horizontal = 4
+text = "end
+turn"
 
-[node name="BoardRowCenter" type="CenterContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn/BoardScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="BoardRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn/BoardScroll/BoardRowCenter"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_vertical = 3
-theme_override_constants/separation = 12
-alignment = 1
-
-[node name="HandPanel" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
-layout_mode = 2
-size_flags_vertical = 3
-
-[node name="HInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel"]
-layout_mode = 2
-theme_override_constants/margin_left = 12
-theme_override_constants/margin_top = 10
-theme_override_constants/margin_right = 12
-theme_override_constants/margin_bottom = 10
-
-[node name="HandColumn" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner"]
-layout_mode = 2
-theme_override_constants/separation = 8
-
-[node name="HandLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn"]
-layout_mode = 2
-theme_override_font_sizes/font_size = 15
-text = "มือ"
-horizontal_alignment = 1
-
-[node name="HandScroll" type="ScrollContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn"]
-unique_name_in_owner = true
-custom_minimum_size = Vector2(0, 88)
-layout_mode = 2
-size_flags_vertical = 3
-follow_focus = true
-horizontal_scroll_mode = 0
-vertical_scroll_mode = 0
-
-[node name="HandRowCenter" type="CenterContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn/HandScroll"]
-unique_name_in_owner = true
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[node name="HandRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn/HandScroll/HandRowCenter"]
-unique_name_in_owner = true
-layout_mode = 2
-theme_override_constants/separation = 10
-alignment = 1
-
-[node name="SpacerRight" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter"]
-layout_mode = 2
-size_flags_horizontal = 3
-size_flags_vertical = 3
-
-[connection signal="pressed" from="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow/EndTurnBtn" to="." method="_on_end_turn_pressed"]
-[connection signal="pressed" from="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow/ResetBtn" to="." method="_on_reset_pressed"]
-[connection signal="pressed" from="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow/RerollShopBtn" to="." method="_on_reroll_shop_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter/ResetBtn" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter/PvpJoinBtn" to="." method="_on_pvp_join_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/LeftSidebar/LeftInner/LeftVBox/LeftFooter/PvpLeaveBtn" to="." method="_on_pvp_leave_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox/LockShopBtn" to="." method="_on_lock_shop_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox/RerollShopBtn" to="." method="_on_reroll_shop_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox/UpgradeShopBtn" to="." method="_on_upgrade_shop_pressed"]
+[connection signal="pressed" from="MainMargins/RootHBox/RightSidebar/RightInner/RightVBox/EndTurnBtn" to="." method="_on_end_turn_pressed"]
