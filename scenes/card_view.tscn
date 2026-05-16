@@ -1,0 +1,9 @@
+[gd_scene load_steps=2 format=3 uid="uid://bhe40yidlkofc"]
+
+[ext_resource type="Script" uid="uid://dv76mdskshi1n" path="res://scripts/card_view.gd" id="1"]
+
+[node name="CardView" type="Control"]
+custom_minimum_size = Vector2(200, 280)
+layout_mode = 3
+anchors_preset = 0
+script = ExtResource("1")

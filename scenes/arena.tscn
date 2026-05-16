@@ -1,0 +1,319 @@
+[gd_scene load_steps=3 format=3 uid="uid://cv3hkdlhr8yyn"]
+
+[ext_resource type="Script" uid="uid://blheuijq15qey" path="res://scripts/arena.gd" id="1"]
+[ext_resource type="Script" uid="uid://cflijjxedi73h" path="res://scripts/content_width_clamp.gd" id="2"]
+
+[node name="Arena" type="Control"]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1")
+
+[node name="Background" type="ColorRect" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0.06, 0.07, 0.09, 1)
+
+[node name="MainColumn" type="MarginContainer" parent="."]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 20
+
+[node name="ScrollMain" type="MarginContainer" parent="MainColumn"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 0
+
+[node name="OuterMargin" type="MarginContainer" parent="MainColumn/ScrollMain"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/margin_bottom = 8
+
+[node name="HBoxOuter" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+theme_override_constants/separation = 0
+
+[node name="SpacerLeft" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ContentWidthClamp" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 0
+size_flags_vertical = 3
+mouse_filter = 2
+script = ExtResource("2")
+
+[node name="ContentVBox" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp"]
+unique_name_in_owner = true
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_constants/separation = 14
+
+[node name="TitleLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.96, 0.98, 1)
+theme_override_font_sizes/font_size = 20
+text = "Thailand Duel — Arena Prototype"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 2
+
+[node name="HeaderFlow" type="FlowContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+layout_mode = 2
+theme_override_constants/h_separation = 10
+theme_override_constants/v_separation = 8
+alignment = 1
+
+[node name="PrepareCountdown" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.45, 1)
+theme_override_font_sizes/font_size = 16
+text = "เตรียมการ์ด: 1:00"
+
+[node name="DeckCount" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.75, 0.8, 0.9, 1)
+theme_override_font_sizes/font_size = 15
+text = "สำรับ: 0 ใบ"
+
+[node name="HandCount" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.85, 0.75, 1)
+theme_override_font_sizes/font_size = 15
+text = "มือ: 0"
+
+[node name="GoldCount" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.95, 0.82, 0.42, 1)
+theme_override_font_sizes/font_size = 15
+text = "เงิน: 0"
+
+[node name="EndTurnBtn" type="Button" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+layout_mode = 2
+text = "จบเทิร์น"
+
+[node name="ResetBtn" type="Button" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow"]
+layout_mode = 2
+text = "รีเซ็ต"
+
+[node name="Hint" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_colors/font_color = Color(0.7, 0.74, 0.82, 1)
+theme_override_font_sizes/font_size = 12
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="OpponentArea" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 64)
+layout_mode = 2
+size_flags_vertical = 0
+
+[node name="OInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/OpponentArea"]
+layout_mode = 2
+theme_override_constants/margin_left = 16
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 16
+theme_override_constants/margin_bottom = 12
+
+[node name="OLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/OpponentArea/OInner"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.65, 0.68, 0.75, 1)
+theme_override_font_sizes/font_size = 14
+text = "โซนคู่แข่ง (โปรโตไทป์ — ยังไม่เล่น AI)"
+horizontal_alignment = 1
+vertical_alignment = 1
+autowrap_mode = 3
+
+[node name="ShopPanel" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="ShopInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="ShopColumn" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShopHeaderBlock" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="ShopTitle" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock"]
+layout_mode = 2
+theme_override_colors/font_color = Color(0.88, 0.76, 0.45, 1)
+theme_override_font_sizes/font_size = 14
+text = "ร้านค้า — สุ่มสูงสุด 6 ใบ · คลิกซื้อ · ลากการ์ดจากมือ/สนามมาวางที่นี่เพื่อขาย (+1 เงิน)"
+horizontal_alignment = 1
+autowrap_mode = 3
+
+[node name="ShopButtonRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock"]
+layout_mode = 2
+theme_override_constants/separation = 8
+alignment = 1
+
+[node name="ShopBtnSpacerL" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="RerollShopBtn" type="Button" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow"]
+unique_name_in_owner = true
+layout_mode = 2
+text = "สุ่มร้านใหม่"
+
+[node name="ShopBtnSpacerR" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow"]
+layout_mode = 2
+size_flags_horizontal = 3
+
+[node name="ShopScroll" type="ScrollContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 220)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 2
+
+[node name="ShopRowCenter" type="CenterContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="ShopRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopScroll/ShopRowCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="BoardPanel" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="BInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 12
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 12
+
+[node name="BoardColumn" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="BoardLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "สนามฝั่งเรา"
+horizontal_alignment = 1
+
+[node name="BoardScroll" type="ScrollContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 100)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="BoardRowCenter" type="CenterContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn/BoardScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="BoardRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/BoardPanel/BInner/BoardColumn/BoardScroll/BoardRowCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_vertical = 3
+theme_override_constants/separation = 12
+alignment = 1
+
+[node name="HandPanel" type="PanelContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox"]
+layout_mode = 2
+size_flags_vertical = 3
+
+[node name="HInner" type="MarginContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 12
+theme_override_constants/margin_top = 10
+theme_override_constants/margin_right = 12
+theme_override_constants/margin_bottom = 10
+
+[node name="HandColumn" type="VBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="HandLabel" type="Label" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn"]
+layout_mode = 2
+theme_override_font_sizes/font_size = 15
+text = "มือ"
+horizontal_alignment = 1
+
+[node name="HandScroll" type="ScrollContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn"]
+unique_name_in_owner = true
+custom_minimum_size = Vector2(0, 88)
+layout_mode = 2
+size_flags_vertical = 3
+follow_focus = true
+horizontal_scroll_mode = 0
+vertical_scroll_mode = 0
+
+[node name="HandRowCenter" type="CenterContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn/HandScroll"]
+unique_name_in_owner = true
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[node name="HandRow" type="HBoxContainer" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HandPanel/HInner/HandColumn/HandScroll/HandRowCenter"]
+unique_name_in_owner = true
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SpacerRight" type="Control" parent="MainColumn/ScrollMain/OuterMargin/HBoxOuter"]
+layout_mode = 2
+size_flags_horizontal = 3
+size_flags_vertical = 3
+
+[connection signal="pressed" from="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow/EndTurnBtn" to="." method="_on_end_turn_pressed"]
+[connection signal="pressed" from="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/HeaderFlow/ResetBtn" to="." method="_on_reset_pressed"]
+[connection signal="pressed" from="MainColumn/ScrollMain/OuterMargin/HBoxOuter/ContentWidthClamp/ContentVBox/ShopPanel/ShopInner/ShopColumn/ShopHeaderBlock/ShopButtonRow/RerollShopBtn" to="." method="_on_reroll_shop_pressed"]
